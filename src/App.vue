@@ -206,6 +206,9 @@ ul {
   gap: 12px;
 }
 .row small,
+.food > span:last-child {
+  white-space: nowrap;
+}
 .food small {
   display: block;
   color: #5f6d67;
