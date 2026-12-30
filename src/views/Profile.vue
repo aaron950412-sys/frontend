@@ -107,6 +107,9 @@ async function submit() {
       <dl class="stats">
         <div><dt>基礎代謝率</dt><dd>{{ result.bmr }} 大卡</dd></div>
         <div><dt>每日總消耗</dt><dd>{{ result.tdee }} 大卡</dd></div>
+        <div><dt>蛋白質目標</dt><dd>{{ result.macro_targets.protein }} g</dd></div>
+        <div><dt>脂肪目標</dt><dd>{{ result.macro_targets.fat }} g</dd></div>
+        <div><dt>碳水化合物目標</dt><dd>{{ result.macro_targets.carbs }} g</dd></div>
       </dl>
       <p v-if="result.floor_applied" class="hint">計算結果過低，已調整為建議的每日最低攝取量。</p>
       <p class="hint">以 Mifflin-St Jeor 公式估算，僅供參考，不能取代醫師或營養師的建議。</p>

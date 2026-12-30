@@ -261,6 +261,16 @@ button.chip.active {
   color: #fff;
   background: #1f7a55;
 }
+.macros li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+.macros progress {
+  grid-column: 1 / -1;
+  height: 8px;
+}
 .chart {
   position: relative;
   height: 240px;

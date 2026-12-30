@@ -1,38 +1,35 @@
-# frontend
+# 個人飲食與熱量管理系統（前端）
 
-This template should help get you started developing with Vue 3 in Vite.
+Vue 3 + Vite + Vue Router + Chart.js。後端在另一個 `backend` 儲存庫 (FastAPI)。
 
-## Recommended IDE Setup
+## 環境需求
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Node.js 22.18 以上或 24.12 以上。
 
-## Recommended Browser Setup
+## 啟動方式
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+先啟動後端（http://127.0.0.1:8000），再執行：
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Compile and Minify for Production
+開啟 http://127.0.0.1:5173。開發時 `/api` 會由 Vite 轉給後端（見 `vite.config.js`）。
+
+## 打包
 
 ```sh
 npm run build
 ```
+
+## 頁面
+
+| 路徑 | 內容 |
+|---|---|
+| `/login` | 登入、註冊 |
+| `/` | 今日總覽 |
+| `/records` | 飲食紀錄、食物搜尋 |
+| `/weight` | 體重紀錄與折線圖 |
+| `/reports` | 分析報表、PDF 匯出 |
+| `/profile` | 個人資料與目標 |
