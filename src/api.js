@@ -17,11 +17,16 @@ export function clearSession() {
   userEmail.value = null
 }
 
+// 登入過期時要做的事，由 router.js 設定
+let onExpired = () => {}
+export const setExpiredHandler = (handler) => (onExpired = handler)
+
 // 下載檔案用（一般的連結不會帶登入憑證）
 export async function apiBlob(path) {
   const res = await fetch(`/api${path}`, {
     headers: { Authorization: `Bearer ${localStorage.getItem(TOKEN_KEY)}` },
   })
+  if (res.status === 401) onExpired()
   if (!res.ok) throw new Error('下載失敗，請稍後再試')
   return res.blob()
 }
@@ -39,6 +44,8 @@ export async function api(path, { method = 'GET', body } = {}) {
     throw new Error('連不上伺服器，請稍後再試')
   }
   if (res.status === 204) return null
+  // 登入和註冊的 401 是密碼錯誤，不是過期
+  if (res.status === 401 && token && !['/auth/login', '/auth/register'].includes(path)) onExpired()
 
   const data = await res.json().catch(() => null)
   if (!res.ok) {

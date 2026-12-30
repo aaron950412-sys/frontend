@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
-import { api, clearSession, hasToken, userEmail } from './api'
+import { api, clearSession, hasToken, setExpiredHandler, userEmail } from './api'
 import Home from './views/Home.vue'
 import Login from './views/Login.vue'
 import Profile from './views/Profile.vue'
@@ -32,6 +32,11 @@ router.beforeEach(async (to) => {
   }
   if (!to.meta.guest && !userEmail.value) return '/login'
   if (to.meta.guest && userEmail.value) return '/'
+})
+
+setExpiredHandler(() => {
+  clearSession()
+  router.push({ path: '/login', query: { expired: '1' } })
 })
 
 export default router

@@ -108,7 +108,7 @@ onMounted(() => load().catch((e) => (error.value = e.message)))
             <input v-model.number="weight" type="number" min="30" max="300" step="0.1" required />
           </label>
         </div>
-        <p class="hint">同一天再儲存一次會覆蓋原本的數字。</p>
+        <p class="hint">同一天再儲存一次會覆蓋原本的數字。最新一筆體重會同步到個人資料，並重新計算建議熱量。</p>
         <button type="submit">儲存</button>
       </form>
       <p v-if="error" class="error" role="alert">{{ error }}</p>

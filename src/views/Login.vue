@@ -20,6 +20,10 @@ function toggle() {
 
 async function submit() {
   error.value = ''
+  if (isRegister.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) {
+    error.value = 'Email 格式不正確，例如 name@gmail.com'
+    return
+  }
   if (isRegister.value && password.value !== confirm.value) {
     error.value = '兩次輸入的密碼不一樣'
     return
@@ -40,6 +44,7 @@ async function submit() {
 <template>
   <section class="card">
     <h1>{{ isRegister ? '註冊帳號' : '登入' }}</h1>
+    <p v-if="$route.query.expired" class="hint" role="status">登入已過期，請重新登入。</p>
     <form @submit.prevent="submit">
       <label>
         Email
