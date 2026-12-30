@@ -4,11 +4,13 @@ import { api, clearSession, hasToken, userEmail } from './api'
 import Home from './views/Home.vue'
 import Login from './views/Login.vue'
 import Profile from './views/Profile.vue'
+import Records from './views/Records.vue'
 
 const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', component: Home },
+    { path: '/records', component: Records },
     { path: '/profile', component: Profile },
     { path: '/login', component: Login, meta: { guest: true } },
     { path: '/:rest(.*)*', redirect: '/' },

@@ -8,3 +8,7 @@ export const ACTIVITY_LEVELS = {
 }
 
 export const GOAL_TYPES = { lose: '減脂', maintain: '維持', gain: '增肌' }
+
+export const MEAL_TYPES = { breakfast: '早餐', lunch: '午餐', dinner: '晚餐', snack: '點心' }
+
+export const FOOD_CATEGORIES = ['主食', '肉類海鮮', '蛋豆', '蔬菜', '水果', '便當外食', '飲料', '其他']
