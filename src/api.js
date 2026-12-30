@@ -17,6 +17,15 @@ export function clearSession() {
   userEmail.value = null
 }
 
+// 下載檔案用（一般的連結不會帶登入憑證）
+export async function apiBlob(path) {
+  const res = await fetch(`/api${path}`, {
+    headers: { Authorization: `Bearer ${localStorage.getItem(TOKEN_KEY)}` },
+  })
+  if (!res.ok) throw new Error('下載失敗，請稍後再試')
+  return res.blob()
+}
+
 export async function api(path, { method = 'GET', body } = {}) {
   const headers = {}
   const token = localStorage.getItem(TOKEN_KEY)

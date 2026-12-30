@@ -5,12 +5,16 @@ import Home from './views/Home.vue'
 import Login from './views/Login.vue'
 import Profile from './views/Profile.vue'
 import Records from './views/Records.vue'
+import Reports from './views/Reports.vue'
+import Weight from './views/Weight.vue'
 
 const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', component: Home },
     { path: '/records', component: Records },
+    { path: '/weight', component: Weight },
+    { path: '/reports', component: Reports },
     { path: '/profile', component: Profile },
     { path: '/login', component: Login, meta: { guest: true } },
     { path: '/:rest(.*)*', redirect: '/' },

@@ -21,6 +21,8 @@ async function logout() {
     <nav v-if="userEmail">
       <RouterLink to="/">首頁</RouterLink>
       <RouterLink to="/records">飲食紀錄</RouterLink>
+      <RouterLink to="/weight">體重</RouterLink>
+      <RouterLink to="/reports">報表</RouterLink>
       <RouterLink to="/profile">個人資料</RouterLink>
       <button type="button" class="link" @click="logout">登出</button>
     </nav>
@@ -111,6 +113,7 @@ header button.link {
 }
 nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 16px;
 }
@@ -154,7 +157,7 @@ legend {
 .grid,
 .stats {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 12px;
 }
 .grid input {
@@ -257,6 +260,48 @@ button.chip {
 button.chip.active {
   color: #fff;
   background: #1f7a55;
+}
+.chart {
+  position: relative;
+  height: 240px;
+  min-width: 0;
+}
+.stack > * {
+  min-width: 0;
+}
+.range {
+  margin-top: 12px;
+}
+.stats dd small {
+  font-weight: 400;
+}
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border-radius: 3px;
+}
+table {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th,
+td {
+  padding: 6px 4px;
+  text-align: right;
+  border-bottom: 1px solid #eef1f0;
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+summary {
+  margin-top: 8px;
+  color: #1f7a55;
+  cursor: pointer;
 }
 .panel {
   padding: 12px;
